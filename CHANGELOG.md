@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.5] - 2026-07-13
+
+Adds a new **Cursor IDE** harness distribution. Cursor runs AI-DLC via a project Skill (`/aidlc` from `.cursor/skills/aidlc/`) plus a project rule (`.cursor/rules/aidlc.mdc`) that imports the workspace method tree (`aidlc/spaces/<space>/memory/…`). Because Cursor does not expose Claude/Codex-style lifecycle hooks to project files, this repo also ships a VS Code/Cursor-compatible extension source (`harness/cursor/extension/`) that provides Command Palette actions and best-effort hook-like automation (session-start, write-triggered audit + sensors). **Upgrade:** re-copy `dist/cursor/` into your project after regenerating dist.
+
+* New harness: `harness/cursor/` + generated `dist/cursor/` (`.cursor/` + `aidlc/` + `AGENTS.md`).
+* Cursor entrypoints: `/aidlc` is a Cursor Skill (manual-only) and the AI-DLC method is loaded via a Cursor Project Rule (`.mdc`, `alwaysApply: true`).
+* New extension source: `harness/cursor/extension/` with `AIDLC:` palette commands and write-triggered audit/sensors integration (best-effort).
+
 ## [2.3.4] - 2026-07-10
 
 The per-unit reviewer read-scope bound is now enforced deterministically, not just by prose. A new PreToolUse hook (`aidlc-reviewer-scope.ts`, the framework's 12th hook and second flow-altering one) refuses a dispatched reviewer's tool calls that reach into sibling units' `construction/` paths - file reads, writes, and grep/glob/shell patterns that span siblings - while a review is in flight, redirecting the reviewer to the contract paths it was passed. The conductor grants the enforcement window by writing `<record>/.aidlc-reviewer-dispatch.json` before invoking a per-unit reviewer (stage-protocol §12a step 1) and deleting it when the verdict is read (step 3); the record's `exempt` list is where the named-integration-point spot-check carve-out is granted. Hard-block on Claude Code, Kiro CLI, and Codex CLI. Kiro IDE ships no registration: its hook payloads carry no tool inputs (`toolArgs` is always empty), so a pre-tool matcher has nothing to inspect there and the prose bound governs. **Upgrade:** re-copy your `dist/<harness>/` shell into the project; Codex users also re-run the hook-trust pre-seed (`bun scripts/package.ts codex trust --project <abs-dir>`) - the new PreToolUse registration needs one new trust entry.

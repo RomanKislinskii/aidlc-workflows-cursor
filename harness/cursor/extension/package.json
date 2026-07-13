@@ -1,0 +1,33 @@
+{
+  "name": "aidlc-cursor",
+  "displayName": "AI-DLC Workflows (Cursor)",
+  "description": "Cursor extension bridge for AI-DLC: palette commands + hook-like automation (audit/sensors/statusline).",
+  "version": "0.0.1",
+  "publisher": "aidlc",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:aidlc/active-space",
+    "onCommand:aidlc.doctor",
+    "onCommand:aidlc.status",
+    "onCommand:aidlc.init",
+    "onCommand:aidlc.compileStageGraph",
+    "onCommand:aidlc.compileRuntimeGraph"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "aidlc.doctor", "title": "AIDLC: Doctor" },
+      { "command": "aidlc.status", "title": "AIDLC: Status" },
+      { "command": "aidlc.init", "title": "AIDLC: Init (start workflow)" },
+      { "command": "aidlc.compileStageGraph", "title": "AIDLC: Compile stage graph" },
+      { "command": "aidlc.compileRuntimeGraph", "title": "AIDLC: Compile runtime graph" }
+    ]
+  }
+}
+
