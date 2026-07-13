@@ -18,7 +18,7 @@ The `aidlc/` shell ships the pre-built `aidlc/spaces/default/memory/` method tre
 
 Open the project in Cursor. In Agent chat, run:
 
-- `/aidlc --doctor` to validate the install
+- `/aidlc --doctor` to validate the install (checks `.cursor/skills/aidlc/SKILL.md` and `.cursor/rules/aidlc.mdc` — not Claude Code's `settings.json`)
 - `/aidlc <description>` to start a workflow
 - `/aidlc --status` to see progress
 

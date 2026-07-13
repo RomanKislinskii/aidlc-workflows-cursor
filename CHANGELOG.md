@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.6] - 2026-07-13
+
+`/aidlc --doctor` on the Cursor harness no longer requires Claude Code's `settings.json`. Doctor now checks the Cursor-native surfaces instead — `.cursor/skills/aidlc/SKILL.md` and `.cursor/rules/aidlc.mdc` — and prints an advisory row about hook wiring via the optional extension. **Upgrade:** re-copy `dist/cursor/` into your project (or re-run `bun scripts/package.ts cursor` in this repo).
+
+* `aidlc-utility.ts doctor`: Cursor harness checks skill + rule wiring instead of `settings.json`.
+* `aidlc-lib.ts`: `.cursor` added to harness-dir probe order and rules-subdir map.
+
 ## [2.3.5] - 2026-07-13
 
 Adds a new **Cursor IDE** harness distribution. Cursor runs AI-DLC via a project Skill (`/aidlc` from `.cursor/skills/aidlc/`) plus a project rule (`.cursor/rules/aidlc.mdc`) that imports the workspace method tree (`aidlc/spaces/<space>/memory/…`). Because Cursor does not expose Claude/Codex-style lifecycle hooks to project files, this repo also ships a VS Code/Cursor-compatible extension source (`harness/cursor/extension/`) that provides Command Palette actions and best-effort hook-like automation (session-start, write-triggered audit + sensors). **Upgrade:** re-copy `dist/cursor/` into your project after regenerating dist.

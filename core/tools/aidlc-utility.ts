@@ -565,6 +565,22 @@ function handleDoctor(projectDir: string): void {
       label:
         "hook trust: ensure [hooks.state] entries are pre-seeded in $CODEX_HOME/config.toml (`bun scripts/package.ts codex trust --project <dir>`) or run one TUI trust pass",
     });
+  } else if (harness === ".cursor") {
+    for (const [file, what, from] of [
+      ["skills/aidlc/SKILL.md", "orchestrator skill (/aidlc)", "dist/cursor/.cursor/skills/aidlc/SKILL.md"],
+      ["rules/aidlc.mdc", "method include rule", "dist/cursor/.cursor/rules/aidlc.mdc"],
+    ] as const) {
+      results.push({
+        pass: existsSync(join(projectDir, harness, file)),
+        label: `${file} present (${what})`,
+        fix: `copy from \`${from}\``,
+      });
+    }
+    results.push({
+      pass: true,
+      label:
+        "hook wiring: Cursor has no native settings.json hooks — use the AIDLC extension (harness/cursor/extension/) or invoke hook scripts manually",
+    });
   } else {
     const settingsPath = join(projectDir, harness, "settings.json");
     results.push({
@@ -577,7 +593,7 @@ function handleDoctor(projectDir: string): void {
   // 4b. Dual-harness coexistence (D-11): another harness tree installed AND a
   // workflow active is supported-but-untested — warn (advisory pass with a
   // visible label), never block.
-  const otherTrees = [".claude", ".kiro", ".codex"].filter(
+  const otherTrees = [".claude", ".kiro", ".codex", ".cursor"].filter(
     (h) => h !== harness && existsSync(join(projectDir, h, "tools", "aidlc-lib.ts")),
   );
   if (
